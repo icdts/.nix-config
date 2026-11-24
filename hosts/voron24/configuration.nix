@@ -142,8 +142,9 @@ in
     nginx = {
       serverName = mDnsName;
       serverAliases = [ name ];
-      sslCertificate = config.sops.secrets."${name}-crt.pem".certPath;
-      sslCertificateKey = config.sops.secrets."${name}-key.pem".keyPath;
+      addSSL = true;
+      sslCertificate = config.sops.secrets."${name}-crt.pem".path;
+      sslCertificateKey = config.sops.secrets."${name}-key.pem".path;
       extraConfig = ''
         client_max_body_size 250M;
       '';
