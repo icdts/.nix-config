@@ -1,4 +1,21 @@
 { config, pkgs, ... }:
+let
+  orcaSlicerNvidia = pkgs.symlinkJoin {
+    name = "orca-slicer-nvidia";
+    paths = [ pkgs.orca-slicer ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/orca-slicer \
+        --unset WAYLAND_DISPLAY \
+        --set GDK_BACKEND x11 \
+        --set __NV_PRIME_RENDER_OFFLOAD 1 \
+        --set __NV_PRIME_RENDER_OFFLOAD_PROVIDER NVIDIA-G0 \
+        --set __GLX_VENDOR_LIBRARY_NAME nvidia \
+        --set __VK_LAYER_NV_optimus NVIDIA_only
+    '';
+    meta = pkgs.orca-slicer.meta;
+  };
+in
 {
   networking.hostName = "rnl";
 
@@ -23,7 +40,7 @@
   swapDevices = [ { device = "/swapfile"; } ];
 
   environment.systemPackages = with pkgs; [
-    orca-slicer
+    orcaSlicerNvidia
     android-tools
     obsidian
   ];
