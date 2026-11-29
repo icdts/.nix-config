@@ -2,6 +2,7 @@
   config,
   pkgs,
   inputs,
+  profile,
   system,
   lib,
   ...
@@ -34,7 +35,7 @@ in
     '';
     settings = {
       trusted-users = [ "@wheel" ];
-      auto-optimise-store = true;
+      auto-optimise-store = lib.mkDefault (profile.autoOptimiseStore or true);
       experimental-features = [
         "nix-command"
         "flakes"

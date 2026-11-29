@@ -30,6 +30,7 @@
     profile = {
       type = "server";
       graphical = false;
+      autoOptimiseStore = false;
       hostname = "voron24";
       useJovian = false;
     };
@@ -42,6 +43,7 @@
     profile = {
       type = "server";
       graphical = false;
+      autoOptimiseStore = false;
       hostname = "home-assistant";
       useJovian = false;
     };
