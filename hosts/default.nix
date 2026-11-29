@@ -50,4 +50,17 @@
     hardware = ./home-assistant/hardware-configuration.nix;
     configuration = ./home-assistant/configuration.nix;
   };
+
+  infra = {
+    system = "aarch64-linux";
+    profile = {
+      type = "server";
+      graphical = false;
+      autoOptimiseStore = false;
+      hostname = "infra";
+      useJovian = false;
+    };
+    hardware = ./infra/hardware-configuration.nix;
+    configuration = ./infra/configuration.nix;
+  };
 }

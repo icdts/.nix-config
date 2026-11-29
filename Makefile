@@ -36,6 +36,15 @@ sd-image-home-assistant:
 deploy-home-assistant: sd-image-home-assistant
 	sudo nixos-rebuild switch --sudo --target-host rn@home-assistant.local --flake .#home-assistant
 
+.PHONY: sd-image-infra
+sd-image-infra:
+	nix build .#nixosConfigurations.infra.config.system.build.sdImage --out-link sdcard-infra
+	readlink -f ./sdcard-infra
+
+.PHONY: deploy-infra
+deploy-infra: sd-image-infra
+	sudo nixos-rebuild switch --sudo --target-host rn@infra.local --flake .#infra
+
 .PHONY: deploy-living-room
 deploy-living-room:
 	sudo nixos-rebuild switch --sudo --target-host rn@living-room.local --build-host rn@living-room.local --flake .#living-room
