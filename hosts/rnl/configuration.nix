@@ -54,15 +54,6 @@ in
     custom.desktop.niri.enable = true;
     wayland.windowManager.niri.settings.debug.render-drm-device = "/dev/dri/by-path/pci-0000:c5:00.0-render";
   };
-  services.greetd = {
-    enable = true;
-    settings = {
-      default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd niri-session";
-        user = "greeter";
-      };
-    };
-  };
   services.upower.enable = true;
 
   services.asusd.enable = true;
@@ -84,6 +75,28 @@ in
   nixpkgs.config.allowUnfree = true;
 
   custom.generate-cert.enable = true;
+  custom.greeter = {
+    enable = true;
+    renderDrmDevice = "/dev/dri/by-path/pci-0000:c5:00.0-render";
+    outputs = {
+      "DP-3" = {
+        mode = "1920x1080@60.000";
+        scale = 1.0;
+        position = { x = 0; y = 0; };
+      };
+      "DP-2" = {
+        mode = "3840x2160@144.000";
+        scale = 1.5;
+        position = { x = 1920; y = 0; };
+        focusAtStartup = true;
+      };
+      "eDP-1" = {
+        mode = "2880x1800@60.000";
+        scale = 1.75;
+        position = { x = 140; y = 1080; };
+      };
+    };
+  };
   custom.nvidia-prime.enable = true;
   custom.pipewire.enable = true;
   custom.steam.enable = true;
