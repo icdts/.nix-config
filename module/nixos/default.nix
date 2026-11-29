@@ -1,6 +1,7 @@
 { ... }:
 {
   imports = [
+    ./acme.nix
     ./ddns.nix
     ./generate-cert
     ./greeter.nix
