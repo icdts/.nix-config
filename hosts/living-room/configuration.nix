@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, inputs, ... }:
 {
   networking.hostName = "living-room";
 
@@ -21,6 +21,7 @@
     networkmanagerapplet
     orca-slicer
     android-tools
+    inputs.ecs.packages.${pkgs.stdenv.hostPlatform.system}.ecs-tv
   ];
 
   services.fstrim.enable = true; # ssd health

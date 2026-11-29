@@ -52,6 +52,26 @@
         "type": "github"
       }
     },
+    "ecs": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795573899,
+        "narHash": "sha256-l0Chzd/QqTadkicax3t4GItMk0PazoBm4XyYo0Opsvk=",
+        "ref": "refs/heads/main",
+        "rev": "20aaeb8178163241dda07f4dfd3d0cb7337f40cd",
+        "revCount": 211,
+        "type": "git",
+        "url": "ssh://git@gitlab.com/extrashady/ecs.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@gitlab.com/extrashady/ecs.git"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -252,6 +272,7 @@
     "root": {
       "inputs": {
         "catppuccin": "catppuccin",
+        "ecs": "ecs",
         "home-manager": "home-manager",
         "jovian-nixos": "jovian-nixos",
         "klipper-adaptive-meshing": "klipper-adaptive-meshing",

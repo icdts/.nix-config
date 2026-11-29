@@ -19,6 +19,10 @@
     };
     jovian-nixos.url = "github:Jovian-Experiments/Jovian-NixOS";
     llm-agents.url = "github:numtide/llm-agents.nix";
+    ecs = {
+      url = "git+ssh://git@gitlab.com/extrashady/ecs.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -31,6 +35,7 @@
       klipper-adaptive-meshing,
       jovian-nixos,
       llm-agents,
+      ecs,
       ...
     }:
     let
