@@ -70,6 +70,21 @@ in
   };
   services.esphome.enable = true;
 
+  custom.ddns = {
+    enable = true;
+    records = [
+      {
+        provider = "spaceship";
+        domain = "oijfa.com";
+        host = "rnolz";
+        ipVersion = "ipv4";
+        ttl = 1800;
+        apiKeySecret = "spaceship.apikey";
+        apiSecretSecret = "spaceship.rnolzdns";
+      }
+    ];
+  };
+
   services.udev.extraRules = ''
     # SONOFF Zigbee 3.0 USB Dongle Plus-E
     # Adjust idVendor/idProduct if yours differs (usually 1a86:55d4 or 10c4:ea60 depending on "E" or "P" variant)
