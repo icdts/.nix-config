@@ -78,6 +78,14 @@ let
       grep -Fxq "''$1" "''${BANNED_FILE}" 2>/dev/null
     }
 
+    has_wallhaven_id() {
+      local matches
+      shopt -s nullglob
+      matches=( "''${ANIME_DIR}"/*-"''$1".* )
+      shopt -u nullglob
+      [ "''${#matches[@]}" -gt 0 ]
+    }
+
     sync_anilist() {
       if [ ! -r "''${ANILIST_SECRET}" ]; then
         echo "noctalia-wallpaper: ''${ANILIST_SECRET} not found or not readable" >&2
@@ -172,7 +180,7 @@ let
           if is_banned "''${id}" || is_banned "''${dest##*/}"; then
             continue
           fi
-          if ! compgen -G "''${ANIME_DIR}/*-''${id}.*" > /dev/null; then
+          if ! has_wallhaven_id "''${id}"; then
             echo "Downloading ''${term} -> ''${dest##*/}"
             curl -fsSL -o "''${dest}" "''${url}" || rm -f "''${dest}"
             sleep 1
