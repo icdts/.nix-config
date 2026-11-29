@@ -327,6 +327,14 @@ in
         shell = {
           font = "FiraCode Nerd Font";
         };
+        widget = {
+          network = {
+            show_label = false;
+          };
+          clock = {
+            format = "{:%a %b %d  %H:%M}";
+          };
+        };
       };
     };
 
