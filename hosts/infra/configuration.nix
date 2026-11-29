@@ -47,7 +47,7 @@ in
   custom.acme = {
     enable = true;
     certs."rnolz.oijfa.com" = {
-      extraDomainNames = [ "*.rnolz.oijfa.com" ];
+      domain = "*.rnolz.oijfa.com";
       keyType = "ec256";
       apiKeySecret = "spaceship.apikey";
       apiSecretSecret = "spaceship.rnolzdns";
