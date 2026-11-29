@@ -13,7 +13,7 @@
 
   home.stateVersion = "24.05";
 
-  catppuccin = {
+  catppuccin = lib.mkIf profile.graphical {
     enable = true;
     flavor = "mocha";
   };

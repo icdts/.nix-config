@@ -3,6 +3,7 @@
   inputs,
   lib,
   pkgs,
+  profile,
   osConfig ? null,
   ...
 }:
@@ -29,7 +30,7 @@ in
 
   config = mkIf cfg.enable {
 
-    custom.cli.neovim.enable = true;
+    custom.cli.neovim.enable = mkDefault profile.graphical;
 
     programs.git = {
       enable = true;
@@ -93,6 +94,6 @@ in
         zip
         unzip
       ])
-      ++ optional hasAntigravity inputs.llm-agents.packages.${system}.antigravity-cli;
+      ++ optional (profile.graphical && hasAntigravity) inputs.llm-agents.packages.${system}.antigravity-cli;
   };
 }

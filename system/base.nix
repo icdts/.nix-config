@@ -152,7 +152,7 @@ in
   users.mutableUsers = false;
 
   system.stateVersion = "24.05";
-  catppuccin = {
+  catppuccin = lib.mkIf profile.graphical {
     enable = true;
     autoEnable = true;
     flavor = "mocha";
@@ -165,11 +165,13 @@ in
   environment.enableAllTerminfo = false;
   users.defaultUserShell = syspkgs.bash;
 
-  fonts.enableDefaultPackages = true;
-  fonts.packages = with syspkgs; [
-    nerd-fonts.fira-code
-    nerd-fonts.noto
-    noto-fonts-cjk-sans
-    noto-fonts-color-emoji
-  ];
+  fonts = lib.mkIf profile.graphical {
+    enableDefaultPackages = true;
+    packages = with syspkgs; [
+      nerd-fonts.fira-code
+      nerd-fonts.noto
+      noto-fonts-cjk-sans
+      noto-fonts-color-emoji
+    ];
+  };
 }
