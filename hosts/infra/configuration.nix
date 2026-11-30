@@ -51,6 +51,26 @@ in
       keyType = "ec256";
       apiKeySecret = "spaceship.apikey";
       apiSecretSecret = "spaceship.rnolzdns";
+      deployTargets = [
+        {
+          type = "edgerouter";
+          host = "192.168.1.1";
+          user = "ubnt";
+          hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIII37tdo9tG6RpbG9WKMhT+KgtD8Ka4ncXDnp+YrUbqP";
+        }
+        {
+          type = "nginx";
+          host = "192.168.1.2";
+          user = "rn";
+          hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHnWxjLEFeCpPp6jyyRO1Hj83hARJM/pBMuT3R1X+Vw1";
+        }
+        {
+          type = "unifi-os";
+          host = "192.168.1.4";
+          user = "root";
+          hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII4NrMvf6zpcP/knyX3Nhwaz1J5HVM+rJxqGw70INssF";
+        }
+      ];
     };
   };
 
