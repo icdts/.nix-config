@@ -22,17 +22,9 @@ in
   };
   systemd.network.enable = true;
 
-  sops = {
-    secrets = {
-      "${name}-key.pem" = {
-        owner = config.users.users.nginx.name;
-        mode = "0400";
-      };
-      "${name}-crt.pem" = {
-        owner = config.users.users.nginx.name;
-      };
-    };
-  };
+  users.users.rn.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG7S7ER9McDA2Oe/nf7XbYLHrE4KdXiGTM+kmo/VsJ+w infra-acme"
+  ];
 
   users.groups.klipper = { };
   users.users.klipper = {
@@ -45,6 +37,7 @@ in
 
   systemd.tmpfiles.rules = [
     "L /var/lib/klipper/KAMP - - - - ${inputs.klipper-adaptive-meshing}/Configuration"
+    "d /var/lib/acme-sync/rnolz.oijfa.com 0750 root nginx -"
   ];
   services.klipper = {
     enable = true;
@@ -125,9 +118,11 @@ in
           "http://*.local"
           "http://${name}"
           "http://${mDnsName}"
+          "http://voron.rnolz.oijfa.com"
           "https://*.local"
           "https://${name}"
           "https://${mDnsName}"
+          "https://voron.rnolz.oijfa.com"
         ];
       };
       file_manager = {
@@ -141,10 +136,13 @@ in
     enable = true;
     nginx = {
       serverName = mDnsName;
-      serverAliases = [ name ];
+      serverAliases = [
+        name
+        "voron.rnolz.oijfa.com"
+      ];
       addSSL = true;
-      sslCertificate = config.sops.secrets."${name}-crt.pem".path;
-      sslCertificateKey = config.sops.secrets."${name}-key.pem".path;
+      sslCertificate = "/var/lib/acme-sync/rnolz.oijfa.com/fullchain.pem";
+      sslCertificateKey = "/var/lib/acme-sync/rnolz.oijfa.com/key.pem";
       extraConfig = ''
         client_max_body_size 250M;
       '';
