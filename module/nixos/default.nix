@@ -8,6 +8,7 @@
     ./home-wifi
     ./enable-nvidia-prime.nix
     ./pipewire.nix
+    ./reverse-proxy.nix
     ./steam.nix
     ./siyuan.nix
   ];
