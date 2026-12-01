@@ -108,5 +108,47 @@
   systemd.targets.hibernate.enable = false;
   systemd.targets.hybrid-sleep.enable = false;
 
+  # Keep Steam from calling the masked suspend.target and getting stuck on the suspend animation
+  systemd.user.services.steam-disable-idle-suspend = {
+    description = "Disable Steam idle auto-suspend in config.vdf";
+    before = [ "steam-launcher.service" ];
+    requiredBy = [ "steam-launcher.service" ];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      config="$HOME/.local/share/Steam/config/config.vdf"
+      [ -f "$config" ] || exit 0
+      ${pkgs.python3}/bin/python3 - "$config" <<'EOF'
+      import os, re, sys, tempfile
+
+      path = sys.argv[1]
+      with open(path, "r", encoding="utf-8", errors="surrogateescape") as f:
+          text = f.read()
+
+      pattern = re.compile(r'("System"\s*\{\s*\n)([ \t]*"HostID"[^\n]*\n)([^}]*\})', re.DOTALL)
+      m = pattern.search(text)
+      if not m:
+          sys.exit(0)
+
+      header, hostid_line, body = m.group(1), m.group(2), m.group(3)
+      indent = re.match(r'^([ \t]*)', hostid_line).group(1)
+
+      for key in ("IdleSuspendBatterySeconds", "IdleSuspendACSeconds"):
+          key_re = re.compile(rf'^([ \t]*"{key}"[ \t]+)"[^"]*"', re.MULTILINE)
+          if key_re.search(body):
+              body = key_re.sub(r'\g<1>"0"', body, count=1)
+          else:
+              body = f'{indent}"{key}"\t\t"0"\n' + body
+
+      new_text = text[:m.start()] + header + hostid_line + body + text[m.end():]
+      if new_text != text:
+          fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".config.vdf.")
+          with os.fdopen(fd, "w", encoding="utf-8", errors="surrogateescape") as f:
+              f.write(new_text)
+          os.chmod(tmp, os.stat(path).st_mode & 0o777)
+          os.replace(tmp, path)
+      EOF
+    '';
+  };
+
   imports = [];
 }
