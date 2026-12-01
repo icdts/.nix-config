@@ -41,6 +41,8 @@ in
 
   environment.systemPackages = with pkgs; [
     orcaSlicerNvidia
+    # Headless llvmpipe OpenGL checkPhase tests segfault on this nixpkgs pin
+    (openscad-unstable.overrideAttrs { doCheck = false; })
     android-tools
     obsidian
   ];
