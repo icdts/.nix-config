@@ -75,6 +75,10 @@ in
   boot.loader.systemd-boot.enable = inputs.nixpkgs.lib.mkIf (system == "x86_64-linux") true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = syspkgs.linuxPackages_latest;
+  boot.kernelParams = [
+    # Enable US 5/6 GHz Wi-Fi channels (needed for non-self-managed adapters like the Realtek Steam Frame dongle)
+    "cfg80211.ieee80211_regdom=US"
+  ];
 
   networking = {
     search = [ "local" ];
