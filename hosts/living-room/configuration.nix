@@ -12,6 +12,8 @@
     ];
     kernelParams = [
       "amdgpu.sg_display=0"
+      # Enable 6 GHz channels on the Realtek Steam Frame wireless adapter (rtw89_8852cu)
+      "cfg80211.ieee80211_regdom=US"
     ];
     binfmt.emulatedSystems = [ "aarch64-linux" ];
   };
