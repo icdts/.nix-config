@@ -20,7 +20,7 @@ in
   systemd.network.enable = true;
 
   systemd.network.networks."10-wired" = {
-    matchConfig.Name = "end0";
+    matchConfig.Name = "en*";
     networkConfig = {
       DHCP = "yes";
       IPv6PrivacyExtensions = "kernel";
@@ -64,13 +64,16 @@ in
           user = "rn";
           hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHnWxjLEFeCpPp6jyyRO1Hj83hARJM/pBMuT3R1X+Vw1";
         }
-        {
-          type = "unifi-os";
-          host = "192.168.1.4";
-          user = "root";
-          hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII4NrMvf6zpcP/knyX3Nhwaz1J5HVM+rJxqGw70INssF";
-        }
       ];
+    };
+  };
+
+  custom.reverse-proxy = {
+    enable = true;
+    sites."unifi.rnolz.oijfa.com" = {
+      upstream = "https://192.168.1.4";
+      acmeCert = "rnolz.oijfa.com";
+      insecureUpstreamTls = true;
     };
   };
 
