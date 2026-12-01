@@ -96,6 +96,9 @@
     openFirewall = true;
   };
 
+  # Avoid dual-interface (enp119s0 + wlp116s0) mDNS hostname conflicts
+  services.avahi.settings.server.allow-interfaces = [ "enp119s0" ];
+
   # Enable Plasma for when you "Switch to Desktop"
   services.desktopManager.plasma6.enable = true;
   # services.displayManager.sddm.enable = false;
