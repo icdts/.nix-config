@@ -99,6 +99,14 @@
   # Avoid dual-interface (enp119s0 + wlp116s0) mDNS hostname conflicts
   services.avahi.settings.server.allow-interfaces = [ "enp119s0" ];
 
+  # Remote viewing/control of Gamescope Gaming Mode via Moonlight
+  services.sunshine = {
+    enable = true;
+    autoStart = true;
+    capSysAdmin = true; # Required for KMS capture under Gamescope
+    openFirewall = true;
+  };
+
   # Enable Plasma for when you "Switch to Desktop"
   services.desktopManager.plasma6.enable = true;
   # services.displayManager.sddm.enable = false;
