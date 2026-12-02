@@ -43,6 +43,7 @@ in
     orcaSlicerNvidia
     # Headless llvmpipe OpenGL checkPhase tests segfault on this nixpkgs pin
     (openscad-unstable.overrideAttrs { doCheck = false; })
+    moonlight-qt
     android-tools
     obsidian
   ];
