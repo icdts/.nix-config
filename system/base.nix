@@ -113,9 +113,11 @@ in
     enable = true;
     nssmdns4 = true;
     openFirewall = true;
+    settings.server.use-ipv6 = false;
     settings.publish = {
       disable-publishing = false;
       publish-addresses = true;
+      publish-aaaa-on-ipv4 = false;
       publish-workstation = true;
     };
   };
