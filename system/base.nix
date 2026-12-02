@@ -55,21 +55,32 @@ in
       "build-key.sec" = {
         path = "/var/lib/sops/build-key.sec";
       };
-      "key.pem" = {
-        owner = config.users.users.rn.name;
-      };
-      "ca.pem" = {
-        owner = config.users.users.rn.name;
-      };
       "anilist-username" = {
         owner = config.users.users.rn.name;
       };
     };
   };
 
+  security.pki.certificateFiles = [ ../certs/ca.pem ];
+
+  environment.etc = {
+    "ssl/certs/homelab-ca.pem".source = ../certs/ca.pem;
+    "firefox/policies/policies.json".text = builtins.toJSON {
+      policies.Certificates = {
+        ImportEnterpriseRoots = true;
+        Install = [ "/etc/ssl/certs/homelab-ca.pem" ];
+      };
+    };
+    "opt/chrome/policies/managed/homelab-ca.json".text = builtins.toJSON {
+      CACertificates = [ (builtins.readFile ../certs/ca.pem) ];
+    };
+    "chromium/policies/managed/homelab-ca.json".text = builtins.toJSON {
+      CACertificates = [ (builtins.readFile ../certs/ca.pem) ];
+    };
+  };
+
   custom.generate-cert = {
-    caKeyFile = config.sops.secrets."key.pem".path;
-    caCertFile = config.sops.secrets."ca.pem".path;
+    caCertFile = ../certs/ca.pem;
   };
 
   boot.loader.systemd-boot.enable = inputs.nixpkgs.lib.mkIf (system == "x86_64-linux") true;
