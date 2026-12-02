@@ -99,12 +99,28 @@
   # Avoid dual-interface (enp119s0 + wlp116s0) mDNS hostname conflicts
   services.avahi.settings.server.allow-interfaces = [ "enp119s0" ];
 
+  custom.generate-cert.certs.sunshine = {
+    commonName = "living-room.local";
+    san = [
+      "living-room.local"
+      "living-room.rnolz.oijfa.com"
+      "192.168.1.232"
+    ];
+    keyType = "rsa";
+    owner = "rn";
+    group = "users";
+  };
+
   # Remote viewing/control of Gamescope Gaming Mode via Moonlight
   services.sunshine = {
     enable = true;
     autoStart = true;
     capSysAdmin = true; # Required for KMS capture under Gamescope
     openFirewall = true;
+    settings = {
+      cert = "/var/lib/local-certs/sunshine/cert.pem";
+      pkey = "/var/lib/local-certs/sunshine/key.pem";
+    };
   };
 
   # Enable Plasma for when you "Switch to Desktop"
