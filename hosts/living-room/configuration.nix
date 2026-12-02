@@ -120,6 +120,7 @@
     settings = {
       cert = "/var/lib/local-certs/sunshine/cert.pem";
       pkey = "/var/lib/local-certs/sunshine/key.pem";
+      csrf_allowed_origins = "https://living-room.local:47990,https://living-room.rnolz.oijfa.com:47990,https://192.168.1.232:47990";
     };
   };
 
