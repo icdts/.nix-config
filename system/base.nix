@@ -12,6 +12,11 @@ let
     inherit system;
     config.allowUnfree = true;
   };
+  homelabCaBase64 = lib.concatStrings (
+    lib.filter (line: line != "" && !(lib.hasPrefix "-----" line)) (
+      lib.splitString "\n" (builtins.readFile ../certs/ca.pem)
+    )
+  );
 in
 {
   imports = [
@@ -72,10 +77,10 @@ in
       };
     };
     "opt/chrome/policies/managed/homelab-ca.json".text = builtins.toJSON {
-      CACertificates = [ (builtins.readFile ../certs/ca.pem) ];
+      CACertificates = [ homelabCaBase64 ];
     };
     "chromium/policies/managed/homelab-ca.json".text = builtins.toJSON {
-      CACertificates = [ (builtins.readFile ../certs/ca.pem) ];
+      CACertificates = [ homelabCaBase64 ];
     };
   };
 
